@@ -41,6 +41,23 @@ td.nm{position:sticky;right:0;background:var(--card);text-align:right;font-size:
 .nm span[contenteditable]{outline:0;display:inline-block;flex:1;min-width:90px;padding:2px 4px;border-radius:6px}.nm span[contenteditable]:focus{background:var(--w1)}
 .cb{width:20px;height:20px;border-radius:5px;border:1.5px solid var(--s,var(--mut));display:inline-block;cursor:pointer;vertical-align:middle;position:relative;flex:none}
 .cb.on{background:var(--s,var(--ok))}.cb.on::after{content:"";position:absolute;left:50%;top:46%;width:5px;height:10px;margin:-6px 0 0 -2.5px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);animation:tick .38s var(--spr) both}
+.lk{opacity:.33;filter:grayscale(.5)}.lk .cb,.lk .task .cb{cursor:not-allowed;pointer-events:none}.lk input,.lk button{pointer-events:none}
+.hc{border:1px solid var(--ln);border-radius:14px;padding:8px 10px;margin-top:8px;background:var(--card)}
+.hh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:space-between}
+.hn{display:flex;align-items:center;gap:2px;flex:1;min-width:210px}
+.hn span[contenteditable]{outline:0;flex:1;min-width:80px;padding:2px 6px;border-radius:6px;font-weight:600;font-size:14px}.hn span[contenteditable]:focus{background:var(--w1)}
+.hs{display:flex;align-items:stretch;gap:6px;flex-wrap:wrap}.hq{background:var(--hd);border-radius:10px;padding:5px 10px;text-align:center;min-width:64px}.hq small{display:block;font-size:11px;color:var(--mut);margin-bottom:2px}.hq b{font-size:15px;font-weight:700}.hq .gi{width:54px;padding:2px 4px;text-align:center}
+.hp{display:flex;align-items:center;gap:8px;margin:6px 0}.hp .bar{flex:1}.hp .sub{min-width:46px;text-align:left}
+.dg{display:grid;grid-template-columns:repeat(auto-fill,minmax(31px,1fr));gap:4px}
+.dc .cb{width:20px;height:20px}.dc{border-radius:8px;padding:2px 0 3px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.1}
+.dc small{color:var(--mut);font-size:9px}.dc b{font-size:12px;font-weight:700}.dc.td{outline:2px solid var(--tx)}
+.bdg{position:absolute;top:0;inset-inline-end:20%;min-width:16px;height:16px;border-radius:8px;background:#ef4444;color:#fff;font-size:10px;line-height:16px;padding:0 4px;font-weight:700;z-index:2}
+.msgs{display:flex;flex-direction:column;gap:8px;max-height:52vh;overflow-y:auto;padding:4px}
+.mb{max-width:82%;padding:8px 12px;border-radius:14px;font-size:13px;line-height:1.8;white-space:pre-wrap;word-break:break-word}
+.mb.me{align-self:flex-start;background:var(--ac);color:#fff}.mb.th{align-self:flex-end;background:var(--hd)}.mb time{display:block;font-size:10px;opacity:.7;margin-top:2px}
+.ur{display:grid;grid-template-columns:1.5fr repeat(3,.6fr);gap:8px;align-items:center;padding:10px 12px;border:1px solid var(--ln);border-radius:12px;margin-top:8px;cursor:pointer;background:var(--card);text-align:center}.ur .un{text-align:right}
+.ur:hover{border-color:var(--ac)}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ef4444;margin-inline-start:6px}
+@media(max-width:640px){.ur{grid-template-columns:1fr 1fr 1fr}.ur .un{grid-column:1/-1}}
 .gi{width:46px;padding:3px;text-align:center;font-size:12px}
 .x{background:none;border:0;color:var(--mut);cursor:pointer;padding:0 4px}
 .bar{height:9px;border-radius:5px;background:var(--ln);overflow:hidden;min-width:70px}.bar i{display:block;height:100%;background:var(--ac);position:relative;overflow:hidden;transition:width .9s var(--ease)}.bar i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);transform:translateX(-110%);animation:shim 2.8s 1.2s ease-in-out infinite}
@@ -103,10 +120,26 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:18px 12px;line-
 <div class="bgb" style="width:320px;height:320px;background:var(--ac);top:-80px;inset-inline-start:-60px"></div><div class="bgb" style="width:280px;height:280px;background:#ec4899;bottom:60px;inset-inline-end:-60px;animation-delay:-6s"></div><div id="pk" onclick="if(event.target===this)this.innerHTML=''"></div>
 <header><div class="grow"><h1 id="hi" style="display:flex;align-items:center;gap:6px">پک کامل پلنر</h1><div class="sub" id="today"></div></div><button class="btn ghost" id="out" title="خروج / تغییر کاربر" data-i="user"></button><button class="btn ghost" id="theme" data-i="theme"></button></header><div id="login"></div>
 <main id="app"></main>
-<footer>ساخته شده توسط <b>محمد عرفان زارع</b><br><b>راه ارتباطی</b><br>تلگرام: <a href="https://t.me/tvg69"><bdi>@tvg69</bdi></a></footer>
+<footer><div class="sub" style="margin-bottom:4px">نسخه ۵ · ۱۴ آذر ۱۴۰۵</div>ساخته شده توسط <b>محمد عرفان زارع</b><br><b>راه ارتباطی</b><br>تلگرام: <a href="https://t.me/tvg69"><bdi>@tvg69</bdi></a></footer>
 <nav><span id="ni"></span><button data-t="habit"><b class="em">🎯</b>هبیت ترکر</button><button data-t="week"><b class="em">📅</b>پلنر هفتگی</button><button data-t="budget"><b class="em">💰</b>ردیاب مالی</button><button data-t="study"><b class="em">🎓</b>پلنر تحصیلی</button>
 </nav>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+const sb=window.supabase.createClient('https://jerrzygmjkoetlkibovy.supabase.co','sb_publishable_0xeo6GUflAO0FsiLFksagg_zeGuQ-YP');
+let cloudUser=null,cloudReady=false,cloudBusy=false,cloudPending=false,cloudLoading=false,cloudTimer=null,cloudDirty=false;
+async function cloudSaveNow(){
+ if(!cloudReady||!cloudUser)return;
+ if(cloudBusy){cloudPending=true;return}
+ cloudBusy=true;cloudDirty=false;
+ const snapshot=JSON.parse(JSON.stringify(S));
+ try{
+  const {data:row,error}=await sb.from('planner_data').upsert({user_id:cloudUser.id,data:snapshot},{onConflict:'user_id'}).select('updated_at').single();
+  if(error)throw error;
+  remoteAt=row.updated_at;
+  document.title='پک کامل پلنر';
+ }catch(e){cloudDirty=true;clearTimeout(cloudTimer);cloudTimer=setTimeout(cloudSaveNow,5000);console.error('Cloud save failed:',e);document.title='خطا در ذخیره ابری · پک کامل پلنر'}
+ finally{cloudBusy=false;if(cloudPending){cloudPending=false;cloudSaveNow()}}
+}
 const fa=n=>Number(n).toLocaleString('fa-IR').replace(/٬/g,'');const fn=n=>Number(n).toLocaleString('fa-IR');
 const MN=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
 const WD=['ش','ی','د','س','چ','پ','ج'],WF=['شنبه','یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه'];
@@ -119,7 +152,7 @@ const ser=(y,m,d)=>{let s=0;for(let i=1400;i<y;i++)s+=LEAP.includes(i%33)?366:36
 const uk=(f,l)=>'pl:'+(f+' '+l).replace(/\s+/g,' ').trim().toLowerCase();
 let SK='planner2',S=null;
 const DEF=()=>({habits:[],ck:{},wt:{},notes:{},tasks:{},tx:[],bud:{},ev:{},subj:[]});
-const save=()=>{try{localStorage.setItem(SK,JSON.stringify(S))}catch(e){}};
+const save=()=>{try{localStorage.setItem(SK,JSON.stringify(S))}catch(e){}if(cloudReady&&cloudUser){cloudDirty=true;clearTimeout(cloudTimer);cloudTimer=setTimeout(cloudSaveNow,650)}};
 function load(k){let r=null;try{r=JSON.parse(localStorage.getItem(k))}catch(e){}SK=k;S=Object.assign(DEF(),r||{});migrate()}
 function migrate(){if(!S.seeded){if(!S.habits.length)S.habits=[{n:'بیدار شدن ۵ صبح',e:'⏰'},{n:'خوردن ۸ لیوان آب',e:'💧'},{n:'۳۰ دقیقه ورزش',e:'💪'},{n:'۸ ساعت خواب',e:'😴'},{n:'پیاده‌روی',e:'🚶'},{n:'۱۵ دقیقه مدیتیشن',e:'🧘'},{n:'مطالعه ۵ صفحه',e:'📖'}];S.seeded=1;save()}if(!S.noemoji){S.habits.forEach(h=>{h.n=h.n.replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu,'').replace(/\s+/g,' ').trim()||h.n});S.noemoji=1;save()}
 if(!S.emv){const M={'بیدار شدن ۵ صبح':'⏰','خوردن ۸ لیوان آب':'💧','۳۰ دقیقه ورزش':'💪','۸ ساعت خواب':'😴','پیاده‌روی':'🚶','۱۵ دقیقه مدیتیشن':'🧘','مطالعه ۵ صفحه':'📖'};S.habits.forEach(h=>{if(!h.e&&M[h.n])h.e=M[h.n]});S.emv=1;save()}}
@@ -128,11 +161,102 @@ let last=null;try{last=localStorage.getItem('planner_last')}catch(e){}
 load(last||'planner2');
 if(!last&&S.user){SK=uk(S.user.f,S.user.l);save();try{localStorage.setItem('planner_last',SK)}catch(e){}}
 const T=jNow();let tab='habit',cur={y:T.y,m:T.m},wkOff=0,sel=T.d,qo=0,fresh=true,pop='',qf=0;
-if(!S.start){S.start=ser(T.y,T.m,T.d);save()}
+// برنامه ۶ ماهه: از شنبه ۱۴ آذر ۱۴۰۵ تا ۱۳ خرداد ۱۴۰۶
+const PSTART=ser(1405,9,14),PEND=ser(1406,3,13),PLEN=PEND-PSTART+1,TS=ser(T.y,T.m,T.d);
+// روز قفل است اگر گذشته باشد یا بیرون از بازه ۶ ماهه باشد
+const lk=(y,m,d)=>{const s=ser(y,m,d);return s<TS||s<PSTART||s>PEND};
+const lkK=k=>{const p=String(k).split('-');return lk(+p[0],+p[1],+p[2])};
+const lkW=k=>{const p=String(k).split('-'),y=+p[0],m=+p[1],w=+String(p[2]).slice(1);return ser(y,m,Math.min(mLen(y,m),w*7+7))<TS};
+if(S.start!==PSTART){S.start=PSTART;save()}
+function pBanner(){const n=TS-PSTART+1;return `<div class="card" style="padding:8px 12px;text-align:center;font-size:12px"><b>برنامه ۶ ماهه</b> · ${TS<PSTART?'شروع '+fn(PSTART-TS)+' روز دیگر':TS>PEND?'پایان یافته':'امروز روز '+fn(n)+' از '+fn(PLEN)} · <span class="sub">۱۴ آذر ۱۴۰۵ تا ۱۳ خرداد ۱۴۰۶ · روزهای گذشته قفل است</span></div>`}
 const Q=[["سعی نکن موفق باشی؛ سعی کن ارزشمند باشی.","آلبرت اینشتین"],["یک امروز، ارزش دو فردا را دارد.","بنجامین فرانکلین"],["اگر چیزی را غیرممکن بدانی، برایت غیرممکن می‌شود.","بروس لی"],["غلبه بر ترس، آغاز خردمندی است.","برتراند راسل"],["هرگز سعی نکردم میل درونی‌ام به بهترین بودن را پنهان کنم.","کریستیانو رونالدو"],["نبوغ یک درصد الهام است و نود و نه درصد عرق ریختن.","توماس ادیسون"],["سفر هزار فرسنگی با یک قدم آغاز می‌شود.","لائوتزو"],["ما همان چیزی هستیم که مدام انجام می‌دهیم؛ پس برتری یک عادت است.","ویل دورانت"],["تنها چیزی که باید از آن بترسیم، خودِ ترس است.","فرانکلین روزولت"],["لازم نیست کل پلکان را ببینی؛ فقط قدم اول را بردار.","مارتین لوتر کینگ"],["تا وقتی انجام نشده، همه‌چیز غیرممکن به نظر می‌رسد.","نلسون ماندلا"],["آنچه می‌ماند، شهامتِ ادامه دادن است.","وینستون چرچیل"],["تنها راه انجام کار بزرگ، دوست داشتن کارتان است.","استیو جابز"],["چه فکر کنی می‌توانی، چه نه؛ حق با توست.","هنری فورد"],["آنچه می‌جویی، تو را می‌جوید.","مولانا"],["توانا بود هر که دانا بود.","فردوسی"],["هیچ راهی نیست کان را نیست پایان، غم مخور.","حافظ"],["موفقیت معلم بدی است؛ آدم‌های باهوش را مغرور می‌کند.","بیل گیتس"],["بارها شکست خوردم و برای همین موفق شدم.","مایکل جردن"],["راز پیشرفت کردن، شروع کردن است.","مارک تواین"],["راه شروع این است که حرف زدن را رها کنی و عمل کنی.","والت دیزنی"],["از تمرین بدم می‌آمد، اما تحمل کردم تا قهرمان شوم.","محمدعلی کلی"],["عمل، کلید اصلی هر موفقیتی است.","پابلو پیکاسو"],["شانس فقط به ذهن‌های آماده لبخند می‌زند.","لویی پاستور"],["آینده را شجاعان، فرصت می‌نامند.","ویکتور هوگو"],["موفقیت، مجموع تلاش‌های کوچکی است که هر روز تکرار می‌شوند.","رابرت کالیر"],["اگر دورتر را دیده‌ام، بر شانهٔ غول‌ها ایستاده‌ام.","آیزاک نیوتن"],["به ستاره‌ها نگاه کن، نه به پاهایت.","استیون هاوکینگ"],["هر چه را جشن بگیری، در زندگی‌ات بیشتر می‌شود.","اپرا وینفری"],["در زندگی چیزی برای ترسیدن نیست، فقط برای فهمیدن است.","ماری کوری"],["شک‌های ما خائنند و ما را از به‌دست‌آوردن بازمی‌دارند.","ویلیام شکسپیر"],["زندگیِ بررسی‌نشده ارزش زیستن ندارد.","سقراط"],["نخست به خودت بگو چه می‌خواهی باشی، سپس آنچه لازم است انجام بده.","اپیکتتوس"],["کارها دشوار نیستند؛ جرئت نکردن ما آن‌ها را دشوار می‌کند.","سنکا"],["آنچه سدِ راه است، خودش راه می‌شود.","مارکوس آورلیوس"],["آنچه مرا نکُشد، قوی‌ترم می‌کند.","فریدریش نیچه"],["هر آنچه ذهن بتواند تصور و باور کند، به دست می‌آورد.","ناپلئون هیل"],["لازم نیست عالی باشی تا شروع کنی، اما باید شروع کنی تا عالی شوی.","زیگ زیگلار"],["قدرت واقعی از اراده‌ی تسلیم‌ناپذیر می‌آید.","مهاتما گاندی"],["ارزش هر کس به اندازهٔ کاری است که خوب انجام می‌دهد.","امام علی (ع)"],["چو دخلت نیست، خرج آهسته‌تر کن.","سعدی"],["کار امروز را به فردا مینداز.","ضرب‌المثل"],["زخم، جایی‌ست که نور از آن به درون می‌تابد.","مولانا"],["کارهای کوچک را خوب انجام بده؛ کارهای بزرگ از آن‌ها ساخته می‌شود.","جان وودن"],["سخت‌ترین کار را اول انجام بده.","برایان تریسی"],["مهم نیست چقدر آهسته می‌روی، فقط نایست.","کنفوسیوس (منسوب)"],["به‌تنهایی کم می‌توانیم، با هم بسیار.","هلن کلر"],["آنچه ارزشش را دارد، هرگز آسان به دست نمی‌آید.","تئودور روزولت"],["برای رسیدن به رویا باید جنگید، فداکاری کرد و سخت کار کرد.","لیونل مسی"],["پشتکار بسیار مهم است؛ تا مجبور نشدی، تسلیم نشو.","ایلان ماسک"]];
 function qHtml(){const s=ser(T.y,T.m,T.d),n=s-S.start;let i;if(n>=0&&n<50)i=n;else{const x=Math.sin(s*9301+49297)*233280;i=Math.floor((x-Math.floor(x))*50)}i=((i+qo)%50+50)%50;const q=Q[i],a=qf;qf=0;return `<div class="card"><div class="ban"><span class="em">✨</span> جمله انگیزشی امروز</div><div class="qt ${a?'fadein':''}">«${q[0]}»<small>— ${q[1]}</small></div><div style="text-align:center"><button class="btn ghost" onclick="qo++;qf=1;render()">${ic('refresh',15)} جمله دیگر</button></div></div>`}
-function showLogin(){const el=document.getElementById('login');if(S.user){el.innerHTML='';return}el.innerHTML=`<div class="card"><div class="em fe" style="font-size:54px;line-height:1.3;margin-bottom:6px">🔥</div><h2>خوش آمدی!</h2><div class="sub" style="margin-bottom:8px">برای ورود، نام و نام خانوادگی‌ات را بنویس؛ اطلاعاتت با همین نام روی همین دستگاه ذخیره می‌ماند</div><input id="lf" placeholder="نام (مثلاً عرفان)"><input id="ll" placeholder="نام خانوادگی" onkeydown="if(event.key==='Enter')doLogin()"><button class="btn" style="width:100%;margin-top:8px" onclick="doLogin()">ورود به برنامه</button></div>`}
-function doLogin(){const f=lf.value.trim().replace(/[<>&]/g,''),l=ll.value.trim().replace(/[<>&]/g,'');if(!f||!l){(f?ll:lf).focus();return}const k=uk(f,l);load(k);S.user={f,l};if(!S.start)S.start=ser(T.y,T.m,T.d);save();try{localStorage.setItem('planner_last',k)}catch(e){}fresh=true;showLogin();render()}
+const FN_URL='https://jerrzygmjkoetlkibovy.supabase.co/functions/v1/register',AK='sb_publishable_0xeo6GUflAO0FsiLFksagg_zeGuQ-YP';
+let authMode='in',isAdmin=false,profile=null,remoteAt=null,syncTimer=null,MSG=[],USERS=null;
+const uEmail=u=>u.includes('@')?u:u+'@users.discipline.app';
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function showLogin(){
+ const el=document.getElementById('login');
+ if(S.user){el.innerHTML='';return}
+ const up=authMode==='up';
+ el.innerHTML=`<div class="card"><div class="em fe" style="font-size:54px;line-height:1.3;margin-bottom:6px">🔥</div><h2>${up?'ساخت حساب جدید':'ورود به پلنر'}</h2><div class="sub" style="margin-bottom:8px">${up?'یک نام کاربری و رمز عبور انتخاب کن. برنامه‌ات روی همهٔ دستگاه‌هایت همگام می‌شود.':'با نام کاربری و رمز عبورت وارد شو.'}</div><input id="authUser" dir="ltr" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="نام کاربری (انگلیسی)"><input id="authPassword" type="password" dir="ltr" autocomplete="${up?'new-password':'current-password'}" placeholder="رمز عبور" onkeydown="if(event.key==='Enter')doLogin()">${up?'<input id="authName" autocomplete="name" placeholder="نام نمایشی (اختیاری)">':''}<button class="btn" style="width:100%;margin-top:8px" onclick="doLogin()">${up?'ساخت حساب':'ورود'}</button><button class="btn ghost" style="width:100%;margin-top:8px" onclick="authMode='${up?'in':'up'}';showLogin()">${up?'حساب دارم، ورود':'ساخت حساب جدید'}</button><div id="authMsg" class="sub" style="margin-top:10px;color:var(--bad)"></div></div>`;
+}
+async function doLogin(){
+ const msg=document.getElementById('authMsg');
+ const u=document.getElementById('authUser').value.trim().toLowerCase();
+ const password=document.getElementById('authPassword').value;
+ const nm=document.getElementById('authName');
+ const name=nm?nm.value.trim():'';
+ if(!u||!password){msg.textContent='نام کاربری و رمز عبور را وارد کن';return}
+ if(authMode==='up'&&!/^[a-z0-9_]{3,20}$/.test(u)){msg.textContent='نام کاربری باید ۳ تا ۲۰ حرف انگلیسی کوچک، عدد یا _ باشد';return}
+ if(authMode==='up'&&password.length<6){msg.textContent='رمز عبور باید حداقل ۶ کاراکتر باشد';return}
+ msg.textContent='لطفاً صبر کن…';
+ try{
+  if(authMode==='up'){
+   const r=await fetch(FN_URL,{method:'POST',headers:{'Content-Type':'application/json',apikey:AK},body:JSON.stringify({username:u,password,name})});
+   const j=await r.json().catch(()=>({}));
+   if(!r.ok)throw new Error(j.error||'ساخت حساب انجام نشد');
+  }
+  const {data,error}=await sb.auth.signInWithPassword({email:uEmail(u),password});
+  if(error)throw new Error(/invalid login/i.test(error.message)?'نام کاربری یا رمز عبور اشتباه است':error.message);
+  if(data.session)await startCloudSession(data.session);
+ }catch(e){msg.textContent=e.message||'ورود انجام نشد'}
+}
+async function startCloudSession(session){
+ if(!session)return;
+ if(cloudReady&&cloudUser?.id===session.user.id)return;
+ if(cloudLoading)return;
+ cloudLoading=true;cloudReady=false;cloudUser=session.user;
+ try{
+  const pr=await sb.from('profiles').select('username,display_name,is_admin').eq('id',cloudUser.id).maybeSingle();
+  if(pr.error)throw pr.error;
+  profile=pr.data||{username:(cloudUser.email||'user').split('@')[0],display_name:'',is_admin:false};
+  isAdmin=!!profile.is_admin;
+  const nm=profile.display_name||profile.username,ckey='pl:'+cloudUser.id;
+  let localCandidate=null;try{localCandidate=JSON.parse(localStorage.getItem(ckey)||'null')}catch(e){}
+  const {data,error}=await sb.from('planner_data').select('data,updated_at').eq('user_id',cloudUser.id).maybeSingle();
+  if(error)throw error;
+  if(data&&data.data&&typeof data.data==='object'){S=Object.assign(DEF(),data.data);remoteAt=data.updated_at}
+  else S=Object.assign(DEF(),localCandidate||{});
+  S.user={f:nm,l:''};SK=ckey;S.start=PSTART;
+  try{localStorage.setItem('planner_last',SK)}catch(e){}
+  cloudReady=true;migrate();save();setupNav();showLogin();render();startSync();
+ }catch(e){
+  cloudReady=false;
+  document.getElementById('login').innerHTML='<div class="card" style="max-width:380px;width:100%;text-align:center"><h2>خطا در اتصال به فضای ابری</h2><div class="sub">'+esc(e.message||'خطای نامشخص')+'</div><button class="btn" style="margin-top:12px" onclick="sb.auth.signOut()">خروج و تلاش دوباره</button></div>';
+  console.error('Cloud load failed:',e);
+ }finally{cloudLoading=false}
+}
+function setupNav(){
+ const nv=document.querySelector('nav');
+ nv.querySelectorAll('.xn').forEach(b=>b.remove());
+ if(!cloudUser){if(tab==='msg'||tab==='admin')tab='habit';return}
+ const b=document.createElement('button');b.className='xn';b.dataset.t=isAdmin?'admin':'msg';
+ b.innerHTML=isAdmin?'<b class="em">🛡️</b>ادمین<span class="bdg" id="bdg" hidden></span>':'<b class="em">💬</b>پیام‌ها<span class="bdg" id="bdg" hidden></span>';
+ b.onclick=()=>{tab=b.dataset.t;fresh=true;scrollTo(0,0);render();pollMsgs()};
+ nv.appendChild(b);
+}
+// ---- sync between devices
+function busyEditing(){const a=document.activeElement;return !!a&&(/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)||a.isContentEditable)}
+function startSync(){stopSync();syncTimer=setInterval(syncTick,12000);pollMsgs()}
+function stopSync(){clearInterval(syncTimer);syncTimer=null}
+async function syncTick(){
+ if(!cloudReady||!cloudUser||document.hidden)return;
+ pollMsgs();
+ if(cloudBusy||cloudDirty||cloudPending)return;
+ try{
+  const a=await sb.from('planner_data').select('updated_at').eq('user_id',cloudUser.id).maybeSingle();
+  if(!a.data||!remoteAt||a.data.updated_at===remoteAt)return;
+  if(cloudBusy||cloudDirty||busyEditing())return;
+  const f=await sb.from('planner_data').select('data,updated_at').eq('user_id',cloudUser.id).maybeSingle();
+  if(f.data&&f.data.data&&!cloudDirty&&!cloudBusy){
+   S=Object.assign(DEF(),f.data.data);S.user={f:profile.display_name||profile.username,l:''};S.start=PSTART;remoteAt=f.data.updated_at;
+   try{localStorage.setItem(SK,JSON.stringify(S))}catch(e){}
+   render();
+  }
+ }catch(e){}
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncTick()});
 function firstWd(y,m){let w=(((new Date().getDay()+1)%7-(T.d-1))%7+7)%7,yy=T.y,mm=T.m;
  while(yy*12+mm<y*12+m){w=(w+mLen(yy,mm))%7;if(++mm>12){mm=1;yy++}}
  while(yy*12+mm>y*12+m){if(--mm<1){mm=12;yy--}w=((w-mLen(yy,mm))%7+7)%7}return w}
@@ -150,7 +274,7 @@ function mo(x){fresh=true;cur.m+=x;if(cur.m>12){cur.m=1;cur.y++}if(cur.m<1){cur.
 function render(){const sy=scrollY;document.getElementById('hi').innerHTML='<span class="em fe">🔥</span> '+(S.user?`سلام ${S.user.f.split(/\s+/).pop().replace(/[<>&]/g,'')} خوش آمدی <span class="em" style="display:inline-block;transform-origin:70% 70%;animation:wave 2.4s .8s infinite">👋</span>`:'پک کامل پلنر');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));navInd();
  document.getElementById('today').textContent=new Intl.DateTimeFormat('fa-IR',{calendar:'persian',weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date());
  const sc=[...document.querySelectorAll('.scroll')].map(e=>e.scrollLeft);
- const ap=document.getElementById('app');ap.classList.toggle('anim',fresh);ap.innerHTML=({habit:vHabit,week:vWeek,budget:vBudget,study:vStudy})[tab]();if(fresh){countUp();cuNum();reveal()}fresh=false;
+ const ap=document.getElementById('app');ap.classList.toggle('anim',fresh);ap.innerHTML=({habit:vHabit,week:vWeek,budget:vBudget,study:vStudy,msg:vMsg,admin:vAdmin})[tab]();if(fresh){countUp();cuNum();reveal()}fresh=false;const mg=document.getElementById('mg');if(mg)mg.scrollTop=mg.scrollHeight;
  document.querySelectorAll('.scroll').forEach((e,i)=>e.scrollLeft=sc[i]||0);scrollTo(0,sy)}
 // ============ HABIT
 function vHabit(){const{y,m}=cur,n=mLen(y,m),f=firstWd(y,m),H=S.habits,isC=y===T.y&&m===T.m;
@@ -158,41 +282,40 @@ function vHabit(){const{y,m}=cur,n=mLen(y,m),f=firstWd(y,m),H=S.habits,isC=y===T
  H.forEach((h,i)=>{const a=S.ck[key(y,m,i)]||[],g=h.g||n;done+=Math.min(a.length,g);goals+=g;a.forEach(d=>dd[d-1]++);
   let best=0,run=0,st=0;for(let d=1;d<=n;d++){a.includes(d)?best=Math.max(best,++run):run=0}
   let d=isC?T.d:n;if(!a.includes(d))d--;for(;d>=1&&a.includes(d);d--)st++;
-  let c='';for(let d=1;d<=n;d++)c+=`<td style="background:var(--w${wi(d)+1})"><span class="cb ${a.includes(d)?'on':''}${pop===i+'-'+d?' pop':''}" style="--s:var(--s${wi(d)+1})" onclick="tog(${i},${d},event)"></span></td>`;
-  rows+=`<tr><td class="nm"><div style="display:flex;align-items:center;gap:2px"><button class="eb" onclick="pick(${i})" title="انتخاب ایموجی"><span class="em">${h.e||'＋'}</span></button><span contenteditable="plaintext-only" onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur()}" onblur="rn(${i},this.textContent)">${h.n}</span><button class="x" onclick="mv(${i},-1)">▲</button><button class="x" onclick="mv(${i},1)">▼</button><button class="x" onclick="clr(${i})" title="پاک کردن خانه‌های این عادت در این ماه">⌫</button><button class="x" onclick="delH(${i})">✕</button></div></td>${c}<td><input class="gi" type="number" value="${g}" min="1" max="${n}" onchange="sg(${i},this.value)"></td><td><span class="em fe">🔥</span> ${fa(st)}</td><td>${fa(best)}</td><td style="min-width:120px"><div class="bar"><i style="width:${Math.min(100,a.length*100/g)}%"></i></div><div class="sub">${fa(a.length)}/${fa(g)}</div></td></tr>`});
- let h1='<th class="nm" style="position:sticky;right:0;background:var(--card)"></th>',h2='<th class="nm" style="position:sticky;right:0;background:var(--hd)">عادات روزانه</th>';
- for(let d=1;d<=n;d++){const t=isC&&d===T.d?'outline:2px solid var(--tx);':'';h1+=`<th style="background:var(--w${wi(d)+1})">${WD[(f+d-1)%7]}</th>`;h2+=`<th style="background:var(--w${wi(d)+1});${t}">${fa(d)}</th>`}
+  let c='';for(let d=1;d<=n;d++){const Lk=lk(y,m,d),on=a.includes(d);c+=`<div class="dc ${Lk?'lk':''} ${isC&&d===T.d?'td':''}" style="background:var(--w${wi(d)+1})"><b title="${WF[(f+d-1)%7]}">${fa(d)}</b><span class="cb ${on?'on':''}${pop===i+'-'+d?' pop':''}" style="--s:var(--s${wi(d)+1})" ${Lk?'':`onclick="tog(${i},${d},event)"`}></span></div>`}
+  rows+=`<div class="hc"><div class="hh"><div class="hn"><button class="eb" onclick="pick(${i})" title="انتخاب ایموجی"><span class="em">${h.e||'＋'}</span></button><span contenteditable="plaintext-only" onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur()}" onblur="rn(${i},this.textContent)">${h.n}</span><button class="x" onclick="mv(${i},-1)">▲</button><button class="x" onclick="mv(${i},1)">▼</button><button class="x" onclick="clr(${i})" title="پاک کردن خانه‌های این عادت در این ماه">⌫</button><button class="x" onclick="delH(${i})">✕</button></div><div class="hs"><div class="hq"><small>استریک</small><b><span class="em fe">🔥</span> ${fa(st)}</b></div><div class="hq"><small>بیشترین</small><b>${fa(best)}</b></div><div class="hq"><small>هدف</small><input class="gi" type="number" value="${g}" min="1" max="${n}" onchange="sg(${i},this.value)"></div><div class="hq"><small>پیشرفت</small><b>${fa(a.length)}/${fa(g)}</b></div></div></div><div class="hp"><div class="bar"><i style="width:${Math.min(100,a.length*100/g)}%"></i></div><div class="sub">${fa(a.length)}/${fa(g)}</div></div><div class="dg">${c}</div></div>`});
  const pct=goals?done*100/goals:0,trend=dd.map(v=>H.length?v*100/H.length:0);
  let wk='',wh='';for(let w=0;w<Math.ceil(n/7);w++){const lo=w*7+1,hi=Math.min(n,lo+6);let c=0,t=0;H.forEach((h,i)=>{const a=S.ck[key(y,m,i)]||[];for(let d=lo;d<=hi;d++){t++;a.includes(d)&&c++}});
   wk+=`<div class="stat" style="background:var(--w${w+1});border-radius:12px;padding:8px">${donut(t?c*100/t:0,`var(--s${w+1})`,84)}<div class="sub">هفته ${fn(w+1)}</div><div class="sub">انجام‌شده ${fn(c)} · نشده ${fn(t-c)}</div></div>`;
   const wk_=key(y,m,'w'+w),L=S.wt[wk_]||[],dn=L.filter(t=>t.d).length;
-  wh+=`<div class="card" style="padding:0;overflow:hidden;margin:0"><div class="ban" style="border-radius:0;background:var(--w${w+1});margin:0">هفته ${fn(w+1)}</div><div style="padding:8px">${L.map((t,j)=>`<div class="task ${t.d?'d':''}"><span class="cb ${t.d?'on':''}" style="--s:var(--s${w+1})" onclick="wtog('${wk_}',${j})"></span><span class="grow">${t.t}</span><button class="x" onclick="wdel('${wk_}',${j})">✕</button></div>`).join('')}<div class="row" style="margin-top:6px"><input class="grow" id="wt${w}" placeholder="عادت هفتگی..." onkeydown="if(event.key==='Enter')wadd('${wk_}',${w})"><button class="btn" onclick="wadd('${wk_}',${w})">+</button></div><div class="bar" style="margin-top:8px"><i style="width:${L.length?dn*100/L.length:0}%;background:var(--s${w+1})"></i></div><div class="sub">${fa(L.length?Math.round(dn*100/L.length):0)}٪</div></div></div>`}
+  wh+=`<div class="card ${lkW(wk_)?'lk':''}" style="padding:0;overflow:hidden;margin:0"><div class="ban" style="border-radius:0;background:var(--w${w+1});margin:0">هفته ${fn(w+1)}</div><div style="padding:8px">${L.map((t,j)=>`<div class="task ${t.d?'d':''}"><span class="cb ${t.d?'on':''}" style="--s:var(--s${w+1})" onclick="wtog('${wk_}',${j})"></span><span class="grow">${t.t}</span><button class="x" onclick="wdel('${wk_}',${j})">✕</button></div>`).join('')}<div class="row" style="margin-top:6px"><input class="grow" id="wt${w}" placeholder="عادت هفتگی..." onkeydown="if(event.key==='Enter')wadd('${wk_}',${w})"><button class="btn" onclick="wadd('${wk_}',${w})">+</button></div><div class="bar" style="margin-top:8px"><i style="width:${L.length?dn*100/L.length:0}%;background:var(--s${w+1})"></i></div><div class="sub">${fa(L.length?Math.round(dn*100/L.length):0)}٪</div></div></div>`}
  const nk=key(y,m,'n');
- return mbar()+`<div class="top card"><div><div class="ttl">HABIT TRACKER</div><div class="sub" style="margin-top:8px">${MN[m-1]} ${fa(y)} · ${fn(n)} روز</div></div><div class="ch"><b>پیشرفت روزانه</b>${H.length?line(trend):''}</div><div class="stat">${donut(pct,'var(--ac)',110)}<div class="sub">پیشرفت · ${fn(done)}/${fn(goals)}</div></div></div>
- ${qHtml()}<div class="card scroll"><table><tr>${h1}<th colspan="5"></th></tr><tr>${h2}<th>هدف</th><th>استریک</th><th>بیشترین</th><th>پیشرفت</th></tr>${rows}</table>
+ return mbar()+pBanner()+`<div class="card"><div class="ban">عادات روزانه</div>${rows}
  <div class="row" style="margin-top:10px;position:sticky;right:0;max-width:720px"><input id="nh" class="grow" placeholder="عادت جدید... (مثلاً ورزش 💪)" onkeydown="if(event.key==='Enter')addH()"><button class="btn" onclick="addH()">+ افزودن عادت</button><button class="btn ghost" onclick="clrAll()">پاک کردن همه خانه‌های ماه</button></div><div class="sub" style="margin-top:6px">روی نام عادت بزن تا ویرایش شود. با ▲ و ▼ جابه‌جایش کن. عدد «هدف» را هم می‌شود عوض کرد. با ⌫ کنار هر عادت، خانه‌های همان ردیف پاک می‌شود.</div></div>
+ <div class="top card"><div><div class="ttl">HABIT TRACKER</div><div class="sub" style="margin-top:8px">${MN[m-1]} ${fa(y)} · ${fn(n)} روز</div></div><div class="ch"><b>پیشرفت روزانه</b>${H.length?line(trend):''}</div><div class="stat">${donut(pct,'var(--ac)',110)}<div class="sub">پیشرفت · ${fn(done)}/${fn(goals)}</div></div></div>
+ ${qHtml()}
  <div class="card"><div class="ban">پیشرفت هفتگی</div><div class="g5">${wk}</div></div>
  <div class="card"><div class="ban">عادات هفتگی</div><div class="g5">${wh}</div></div>
  <div class="card"><div class="ban">یادداشت</div><textarea placeholder="یادداشت‌های این ماه..." oninput="S.notes['${nk}']=this.value;save()">${S.notes[nk]||''}</textarea></div>`}
-function tog(i,d,e){const k=key(cur.y,cur.m,i),a=S.ck[k]=S.ck[k]||[],j=a.indexOf(d);if(j<0){a.push(d)}else a.splice(j,1);pop=j<0?i+'-'+d:'';save();render();pop=''}
+function tog(i,d,e){if(lk(cur.y,cur.m,d))return;const k=key(cur.y,cur.m,i),a=S.ck[k]=S.ck[k]||[],j=a.indexOf(d);if(j<0){a.push(d)}else a.splice(j,1);pop=j<0?i+'-'+d:'';save();render();pop=''}
 function addH(){const v=document.getElementById('nh').value.trim();if(!v)return;S.habits.push({n:v});save();render()}
 function mv(i,d){const j=i+d,H=S.habits;if(j<0||j>=H.length)return;[H[i],H[j]]=[H[j],H[i]];const nk={};Object.keys(S.ck).forEach(k=>{const p=k.split('-'),h=+p[2];p[2]=h===i?j:h===j?i:h;nk[p.join('-')]=S.ck[k]});S.ck=nk;save();render()}
 function rn(i,v){v=v.trim();if(v){S.habits[i].n=v.replace(/[<>&]/g,'');save()}else render()}
 function sg(i,v){S.habits[i].g=Math.max(1,Math.min(31,+v||1));save();render()}
 function delH(i){if(!confirm('این عادت حذف شود؟'))return;S.habits.splice(i,1);const nk={};Object.keys(S.ck).forEach(k=>{const p=k.split('-'),h=+p[2];if(h===i)return;nk[`${p[0]}-${p[1]}-${h>i?h-1:h}`]=S.ck[k]});S.ck=nk;save();render()}
-function wadd(k,w){const v=document.getElementById('wt'+w).value.trim();if(!v)return;(S.wt[k]=S.wt[k]||[]).push({t:v.replace(/[<>&]/g,''),d:0});save();render()}
-function wtog(k,j){S.wt[k][j].d^=1;save();render()}function wdel(k,j){S.wt[k].splice(j,1);save();render()}
+function wadd(k,w){if(lkW(k))return;const v=document.getElementById('wt'+w).value.trim();if(!v)return;(S.wt[k]=S.wt[k]||[]).push({t:v.replace(/[<>&]/g,''),d:0});save();render()}
+function wtog(k,j){if(lkW(k))return;S.wt[k][j].d^=1;save();render()}function wdel(k,j){if(lkW(k))return;S.wt[k].splice(j,1);save();render()}
 // ============ WEEK
 function addDays(y,m,d,k){d+=k;while(d>mLen(y,m)){d-=mLen(y,m);if(++m>12){m=1;y++}}while(d<1){if(--m<1){m=12;y--}d+=mLen(y,m)}return{y,m,d}}
 function vWeek(){const wd=(new Date().getDay()+1)%7,st=addDays(T.y,T.m,T.d,-wd+wkOff*7);let tot=0,dn=0,cols='',bars='';
  for(let i=0;i<7;i++){const D=addDays(st.y,st.m,st.d,i),k=`${D.y}-${D.m}-${D.d}`,L=S.tasks[k]||[],c=L.filter(t=>t.d).length,isT=D.y===T.y&&D.m===T.m&&D.d===T.d;tot+=L.length;dn+=c;const col=`s${i%5+1}`,bg=`w${i%5+1}`;
-  cols+=`<div class="card" style="padding:0;overflow:hidden;margin:0${isT?';outline:2px solid var(--tx)':''}"><div style="background:var(--${bg});padding:8px 10px"><b>${WF[i]}</b><div class="sub">${fa(D.y)}/${fa(D.m)}/${fa(D.d)}</div></div><div style="text-align:center;padding:8px 0 0">${donut(L.length?c*100/L.length:0,`var(--${col})`,70)}</div><div style="padding:6px 10px 10px"><div class="ban" style="background:var(--${bg});font-size:12px;padding:3px">وظایف</div>${L.map((t,j)=>`<div class="task ${t.d?'d':''}"><span class="cb ${t.d?'on':''}" style="--s:var(--${col})" onclick="tt('${k}',${j})"></span><span class="grow">${t.t}</span><button class="x" onclick="dt('${k}',${j})">✕</button></div>`).join('')}<div class="row" style="margin-top:6px"><input class="grow" id="in${i}" placeholder="کار جدید..." onkeydown="if(event.key==='Enter')at('${k}',${i})"><button class="btn" onclick="at('${k}',${i})">+</button></div></div></div>`;
+  cols+=`<div class="card ${lkK(k)?'lk':''}" style="padding:0;overflow:hidden;margin:0${isT?';outline:2px solid var(--tx)':''}"><div style="background:var(--${bg});padding:8px 10px"><b>${WF[i]}</b><div class="sub">${fa(D.y)}/${fa(D.m)}/${fa(D.d)}</div></div><div style="text-align:center;padding:8px 0 0">${donut(L.length?c*100/L.length:0,`var(--${col})`,70)}</div><div style="padding:6px 10px 10px"><div class="ban" style="background:var(--${bg});font-size:12px;padding:3px">وظایف</div>${L.map((t,j)=>`<div class="task ${t.d?'d':''}"><span class="cb ${t.d?'on':''}" style="--s:var(--${col})" onclick="tt('${k}',${j})"></span><span class="grow">${t.t}</span><button class="x" onclick="dt('${k}',${j})">✕</button></div>`).join('')}<div class="row" style="margin-top:6px"><input class="grow" id="in${i}" placeholder="کار جدید..." onkeydown="if(event.key==='Enter')at('${k}',${i})"><button class="btn" onclick="at('${k}',${i})">+</button></div></div></div>`;
   bars+=`<div style="flex:1;text-align:center"><div style="height:110px;display:flex;align-items:flex-end;justify-content:center;gap:2px"><div style="width:42%;background:var(--${col});border-radius:6px 6px 0 0;height:${L.length?c*100/L.length:2}%;min-height:3px"></div><div style="width:42%;background:var(--${bg});border-radius:6px 6px 0 0;height:${L.length?(L.length-c)*100/L.length:0}%"></div></div><div class="sub">${WD[i]}</div></div>`}
- return `<div class="card row"><button class="btn ghost" onclick="wkOff--;render()">›</button><div class="grow" style="text-align:center"><b>هفته‌ای که از ${fa(st.d)} ${MN[st.m-1]} شروع می‌شود</b></div><button class="btn ghost" onclick="wkOff=0;render()">این هفته</button><button class="btn ghost" onclick="wkOff++;render()">‹</button></div>
+ return pBanner()+`<div class="card row"><button class="btn ghost" onclick="wkOff--;render()">›</button><div class="grow" style="text-align:center"><b>هفته‌ای که از ${fa(st.d)} ${MN[st.m-1]} شروع می‌شود</b></div><button class="btn ghost" onclick="wkOff=0;render()">این هفته</button><button class="btn ghost" onclick="wkOff++;render()">‹</button></div>
  <div class="card row"><div class="ttl" style="min-width:170px">Weekly Planner</div><div style="flex:1;min-width:230px"><div class="ban">خلاصه پیشرفت</div><div style="display:flex;gap:4px">${bars}</div></div><div class="stat">${donut(tot?dn*100/tot:0,'var(--ok)',110)}<div class="sub">${fn(dn)} از ${fn(tot)} کار</div></div></div>
  <div class="g5" style="grid-template-columns:repeat(auto-fill,minmax(230px,1fr))">${cols}</div>`}
-function at(k,i){const v=document.getElementById('in'+i).value.trim();if(!v)return;(S.tasks[k]=S.tasks[k]||[]).push({t:v.replace(/[<>&]/g,''),d:0});save();render()}
-function tt(k,j){S.tasks[k][j].d^=1;save();render()}function dt(k,j){S.tasks[k].splice(j,1);save();render()}
+function at(k,i){if(lkK(k))return;const v=document.getElementById('in'+i).value.trim();if(!v)return;(S.tasks[k]=S.tasks[k]||[]).push({t:v.replace(/[<>&]/g,''),d:0});save();render()}
+function tt(k,j){if(lkK(k))return;S.tasks[k][j].d^=1;save();render()}function dt(k,j){if(lkK(k))return;S.tasks[k].splice(j,1);save();render()}
 // ============ BUDGET
 const CATS=['خوراک','حمل‌ونقل','قبض','تفریح','خرید','سلامت','سایر'],CC=['#3b82f6','#22c55e','#ec4899','#f59e0b','#8b5cf6','#14b8a6','#94a3b8'];
 function vBudget(){const{y,m}=cur,L=S.tx.map((t,i)=>({...t,i})).filter(t=>t.y===y&&t.m===m);
@@ -209,30 +332,119 @@ function dx(i){S.tx.splice(i,1);save();render()}
 function vStudy(){const{y,m}=cur,n=mLen(y,m),f=firstWd(y,m);
  const evs=d=>{const k=`${y}-${m}-${d}`;return[...(S.ev[k]||[]).map(e=>({...e})),...S.subj.filter(s=>s.y===y&&s.m===m&&s.d===d).map(s=>({t:'آزمون '+s.n,k:1}))]};
  let cells=WD.map((w,i)=>`<div class="h" style="background:var(--w${i%5+1})">${WF[i]}</div>`).join('')+'<div style="visibility:hidden"></div>'.repeat(f);
- for(let d=1;d<=n;d++){const E=evs(d),c=(f+d-1)%7,isT=y===T.y&&m===T.m&&d===T.d;cells+=`<div style="background:var(--w${c%5+1});cursor:pointer" class="${d===sel?'sel':''} ${isT?'today':''}" onclick="sel=${d};render()"><span class="dn">${fa(d)}</span>${E.slice(0,3).map(e=>`<div class="chip">${e.t}</div>`).join('')}${E.length>3?`<div class="sub">+${fn(E.length-3)}</div>`:''}</div>`}
+ for(let d=1;d<=n;d++){const E=evs(d),c=(f+d-1)%7,isT=y===T.y&&m===T.m&&d===T.d;cells+=`<div style="background:var(--w${c%5+1});cursor:pointer" class="${d===sel?'sel':''} ${isT?'today':''} ${lk(y,m,d)?'lk':''}" onclick="sel=${d};render()"><span class="dn">${fa(d)}</span>${E.slice(0,3).map(e=>`<div class="chip">${e.t}</div>`).join('')}${E.length>3?`<div class="sub">+${fn(E.length-3)}</div>`:''}</div>`}
  const k=`${y}-${m}-${sel}`,SE=S.ev[k]||[];
  const sj=S.subj.map((s,i)=>({...s,i,r:ser(s.y,s.m,s.d)-ser(T.y,T.m,T.d)})).sort((a,b)=>a.r-b.r);
  return mbar()+`<div class="card"><div class="ttl" style="margin-bottom:10px">Study Planner · ${MN[m-1]} ${fa(y)}</div><div class="cal">${cells}</div></div>
- <div class="g5" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))"><div class="card"><div class="ban">برنامه ${fa(sel)} ${MN[m-1]}</div>${SE.map((e,j)=>`<div class="task ${e.dn?'d':''}"><span class="cb ${e.dn?'on':''}" onclick="ev('${k}',${j},1)"></span><span class="grow">${e.t}</span><button class="x" onclick="ev('${k}',${j},0)">✕</button></div>`).join('')||'<div class="sub">برنامه‌ای نیست</div>'}<div class="row" style="margin-top:8px"><input class="grow" id="ei" placeholder="مثلاً: ریاضی ۲ ساعت" onkeydown="if(event.key==='Enter')eadd('${k}')"><button class="btn" onclick="eadd('${k}')">+</button></div></div>
+ <div class="g5" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))"><div class="card ${lk(y,m,sel)?'lk':''}"><div class="ban">برنامه ${fa(sel)} ${MN[m-1]}</div>${SE.map((e,j)=>`<div class="task ${e.dn?'d':''}"><span class="cb ${e.dn?'on':''}" onclick="ev('${k}',${j},1)"></span><span class="grow">${e.t}</span><button class="x" onclick="ev('${k}',${j},0)">✕</button></div>`).join('')||'<div class="sub">برنامه‌ای نیست</div>'}<div class="row" style="margin-top:8px"><input class="grow" id="ei" placeholder="مثلاً: ریاضی ۲ ساعت" onkeydown="if(event.key==='Enter')eadd('${k}')"><button class="btn" onclick="eadd('${k}')">+</button></div></div>
  <div class="card"><div class="ban">درس‌ها و آزمون‌ها</div>${sj.map(s=>`<div class="tx" style="background:var(--w${s.i%5+1})"><div class="grow"><b>${s.n}</b><div class="sub">${fa(s.d)} ${MN[s.m-1]} ${fa(s.y)}</div></div><b>${s.r<0?'گذشته':s.r===0?'امروز!':fn(s.r)+' روز'}</b><button class="x" onclick="S.subj.splice(${s.i},1);save();render()">✕</button></div>`).join('')||'<div class="sub">هنوز درسی اضافه نشده</div>'}<div class="row" style="margin-top:8px"><input class="grow" id="sn" placeholder="نام درس"><select id="sm">${MN.map((x,i)=>`<option value="${i+1}" ${i+1==m?'selected':''}>${x}</option>`).join('')}</select><input id="sd" type="number" min="1" max="31" placeholder="روز" style="width:64px"><button class="btn" onclick="sadd()">+</button></div></div></div>`}
-function eadd(k){const v=ei.value.trim();if(!v)return;(S.ev[k]=S.ev[k]||[]).push({t:v.replace(/[<>&]/g,'')});save();render()}
-function ev(k,j,t){t?S.ev[k][j].dn^=1:S.ev[k].splice(j,1);save();render()}
+function eadd(k){if(lkK(k))return;const v=ei.value.trim();if(!v)return;(S.ev[k]=S.ev[k]||[]).push({t:v.replace(/[<>&]/g,'')});save();render()}
+function ev(k,j,t){if(lkK(k))return;t?S.ev[k][j].dn^=1:S.ev[k].splice(j,1);save();render()}
 function sadd(){const n=sn.value.trim(),d=+sd.value;if(!n||!d)return;S.subj.push({n:n.replace(/[<>&]/g,''),y:cur.y,m:+sm.value,d:Math.min(d,31)});save();render()}
-function clr(i){if(!confirm('همهٔ خانه‌های این عادت در این ماه پاک شود؟'))return;delete S.ck[key(cur.y,cur.m,i)];save();render()}
-function clrAll(){if(!confirm('همهٔ خانه‌های تیک‌خورده در این ماه پاک شود؟'))return;S.habits.forEach((h,i)=>delete S.ck[key(cur.y,cur.m,i)]);save();render()}
+function clr(i){if(!confirm('همهٔ خانه‌های این عادت در این ماه پاک شود؟'))return;clrK(i);save();render()}
+function clrK(i){const k=key(cur.y,cur.m,i);if(S.ck[k])S.ck[k]=S.ck[k].filter(d=>lk(cur.y,cur.m,d))}
+function clrAll(){if(!confirm('همهٔ خانه‌های تیک‌خورده در این ماه پاک شود؟ (روزهای گذشته قفل هستند و پاک نمی‌شوند)'))return;S.habits.forEach((h,i)=>clrK(i));save();render()}
 function navInd(){const b=document.querySelector('nav button.on'),n=document.getElementById('ni');if(!b||!n)return;n.style.width=b.offsetWidth+'px';n.style.transform='translateX('+b.offsetLeft+'px)'}
 function cuNum(){document.querySelectorAll('[data-cu]').forEach(el=>{const v=+el.dataset.cu;if(!v)return;const t0=performance.now();(function f(n){const k=Math.min(1,(n-t0)/1000),e=1-Math.pow(1-k,4);el.textContent=fn(Math.round(v*e));if(k<1)requestAnimationFrame(f)})(t0)})}
 let _io=null;
 function reveal(){if(!('IntersectionObserver' in window))return;_io=_io||new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;const t=x.target;_io.unobserve(t);t.classList.add('in');setTimeout(()=>t.classList.remove('rv','in'),900)}),{threshold:.06});[...document.getElementById('app').children].forEach(c=>{if(c.getBoundingClientRect().top>innerHeight*.9){c.style.animation='none';c.classList.add('rv');_io.observe(c)}})}
 document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.card');if(c){const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}});
 addEventListener('resize',navInd);addEventListener('load',navInd);
+// ============ MESSAGES + ADMIN
+const mTime=t=>new Intl.DateTimeFormat('fa-IR',{calendar:'persian',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}).format(new Date(t));
+const seenKey=()=>'msg_seen_'+(cloudUser?cloudUser.id:'');
+const getSeen=()=>{try{return +localStorage.getItem(seenKey())||0}catch(e){return 0}};
+function lastAdminMs(){return MSG.filter(m=>m.from_admin).reduce((a,m)=>Math.max(a,+new Date(m.created_at)),0)}
+function updateBadge(){
+ const b=document.getElementById('bdg');if(!b)return;let n=0;
+ if(isAdmin){const last={};MSG.forEach(m=>last[m.user_id]=m);n=Object.values(last).filter(m=>!m.from_admin).length}
+ else if(tab!=='msg'){const s=getSeen();n=MSG.filter(m=>m.from_admin&&+new Date(m.created_at)>s).length}
+ b.hidden=!n;b.textContent=fa(n);
+}
+async function pollMsgs(){
+ if(!cloudReady||!cloudUser)return;
+ try{
+  const {data,error}=await sb.from('messages').select('id,user_id,from_admin,body,created_at').order('created_at',{ascending:false}).limit(isAdmin?500:100);
+  if(error)return;
+  const rows=(data||[]).reverse();
+  const changed=rows.length!==MSG.length||(rows.length>0&&rows[rows.length-1].id!==MSG[MSG.length-1].id);
+  MSG=rows;
+  if(isAdmin&&tab==='admin'&&(USERS===null||changed))await loadUsers();
+  updateBadge();
+  if(changed&&(tab==='msg'||tab==='admin')&&!busyEditing())render();
+ }catch(e){}
+}
+const thread=(L,me)=>L.length?`<div class="msgs" id="mg">${L.map(m=>`<div class="mb ${m.from_admin===me?'me':'th'}"><div>${esc(m.body)}</div><time>${m.from_admin?'ادمین · ':''}${mTime(m.created_at)}</time></div>`).join('')}</div>`:'<div class="sub" style="padding:16px;text-align:center">هنوز پیامی نیست.</div>';
+async function sendMsg(uid){
+ const el=document.getElementById('mi'),v=el.value.trim();if(!v||!cloudUser)return;
+ const row=isAdmin?{user_id:uid,from_admin:true,body:v}:{user_id:cloudUser.id,from_admin:false,body:v};
+ el.disabled=true;
+ const {error}=await sb.from('messages').insert(row);
+ if(error){el.disabled=false;el.placeholder='ارسال نشد، دوباره تلاش کن';return}
+ await pollMsgs();fresh=false;render();
+}
+const composer=uid=>`<div class="row" style="margin-top:10px;flex-wrap:nowrap;align-items:flex-end"><textarea id="mi" maxlength="2000" style="min-height:48px;height:48px" placeholder="${isAdmin?'یادداشت یا پیام برای این کاربر...':'پیام یا جواب برای ادمین...'}"></textarea><button class="btn" onclick="sendMsg('${uid}')">ارسال</button></div>`;
+function vMsg(){
+ if(!cloudUser)return '';
+ const t=lastAdminMs();if(t>getSeen()){try{localStorage.setItem(seenKey(),String(t))}catch(e){}}
+ setTimeout(updateBadge,0);
+ return `<div class="card"><div class="ban">پیام‌ها</div><div class="sub" style="margin-bottom:8px">گفتگو با ادمین. یادداشت‌ها و پیام‌های ادمین اینجا نمایش داده می‌شود و می‌توانی جواب بدهی.</div>${thread(MSG,false)}${composer(cloudUser.id)}</div>`;
+}
+// ---- scores
+function dayPct(D,y,m,d){const H=D.habits||[];if(!H.length)return 0;const ck=D.ck||{};let c=0;H.forEach((h,i)=>{if((ck[key(y,m,i)]||[]).includes(d))c++});return Math.round(c*100/H.length)}
+function avgDays(D,list){let t=0,c=0;list.forEach(x=>{const s=ser(x.y,x.m,x.d);if(s<PSTART||s>TS)return;t+=dayPct(D,x.y,x.m,x.d);c++});return c?Math.round(t/c):null}
+const monthList=(y,m)=>Array.from({length:mLen(y,m)},(_,i)=>({y,m,d:i+1}));
+const weekList=()=>Array.from({length:7},(_,i)=>addDays(T.y,T.m,T.d,-i));
+const pc=v=>v==null?'—':fa(v)+'٪';
+async function loadUsers(){
+ const [p,d]=await Promise.all([sb.from('profiles').select('id,username,display_name,is_admin,created_at'),sb.from('planner_data').select('user_id,data,updated_at')]);
+ if(p.error||d.error)return;
+ const dm={};d.data.forEach(r=>dm[r.user_id]=r);
+ USERS=p.data.filter(u=>!u.is_admin).map(u=>({...u,D:(dm[u.id]||{}).data||null,upd:(dm[u.id]||{}).updated_at||null}));
+}
+let adm={uid:null,y:T.y,m:T.m};
+function vAdmin(){
+ if(!isAdmin)return '';
+ if(USERS===null){loadUsers().then(()=>{if(tab==='admin')render()});return '<div class="card sub" style="text-align:center">در حال بارگذاری کاربران…</div>'}
+ return adm.uid?vUser():vUsers();
+}
+function vUsers(){
+ const last={};MSG.forEach(m=>last[m.user_id]=m);
+ const rows=[...USERS].sort((a,b)=>(+new Date(b.upd||0))-(+new Date(a.upd||0))).map(u=>{
+  const D=u.D||DEF(),wait=last[u.id]&&!last[u.id].from_admin;
+  return `<div class="ur" onclick="adm.uid='${u.id}';fresh=true;render()"><div class="un"><b>${esc(u.display_name||u.username)}</b>${wait?'<span class="dot" title="منتظر جواب"></span>':''}<div class="sub" dir="ltr" style="text-align:right">@${esc(u.username)}${u.upd?' · '+mTime(u.upd):' · بدون فعالیت'}</div></div><div><div class="sub">امروز</div><b>${pc(avgDays(D,[T]))}</b></div><div><div class="sub">۷ روز اخیر</div><b>${pc(avgDays(D,weekList()))}</b></div><div><div class="sub">این ماه</div><b>${pc(avgDays(D,monthList(T.y,T.m)))}</b></div></div>`}).join('');
+ return `<div class="card"><div class="row"><div class="ban grow">کاربران (${fn(USERS.length)})</div><button class="btn ghost" onclick="USERS=null;render()">به‌روزرسانی</button></div><div class="sub">روی هر کاربر بزن تا پیشرفت روزانه و ماهانه و پیام‌ها را ببینی. نمره‌ها میانگین درصد عادت‌های انجام‌شده در روزهای برنامه است. نقطهٔ قرمز یعنی منتظر جواب تو است.</div>${rows||'<div class="sub" style="padding:16px;text-align:center">هنوز کاربری ثبت‌نام نکرده است.</div>'}</div>`;
+}
+function amo(x){adm.m+=x;if(adm.m>12){adm.m=1;adm.y++}if(adm.m<1){adm.m=12;adm.y--}fresh=false;render()}
+function vUser(){
+ const u=USERS.find(x=>x.id===adm.uid);if(!u){adm.uid=null;return vUsers()}
+ const D=u.D||DEF(),{y,m}=adm,n=mLen(y,m),H=D.habits||[];
+ const cells=Array.from({length:n},(_,i)=>{const d=i+1,s=ser(y,m,d),inP=s>=PSTART&&s<=TS,p=dayPct(D,y,m,d);return `<div class="dc" style="background:${inP?`color-mix(in srgb,var(--s2) ${p}%,var(--card))`:'var(--w5)'};opacity:${inP?1:.4}"><small>${fa(d)}</small><b>${inP?fa(p):'·'}</b></div>`}).join('');
+ const hr=H.map((h,i)=>{const a=(D.ck||{})[key(y,m,i)]||[],g=h.g||n;return `<div class="hp" style="margin:6px 0"><span style="min-width:130px;font-size:13px">${esc(h.e||'')} ${esc(h.n)}</span><div class="bar"><i style="width:${Math.min(100,a.length*100/g)}%"></i></div><div class="sub">${fa(a.length)}/${fa(g)}</div></div>`}).join('');
+ const th=MSG.filter(x=>x.user_id===u.id);
+ return `<div class="card row"><button class="btn ghost" onclick="adm.uid=null;fresh=true;render()">‹ بازگشت</button><b class="grow">${esc(u.display_name||u.username)} <span class="sub" dir="ltr">@${esc(u.username)}</span></b></div>
+ <div class="card"><div class="g5"><div class="stat"><div class="sub">امروز</div><b>${pc(avgDays(D,[T]))}</b></div><div class="stat"><div class="sub">۷ روز اخیر</div><b>${pc(avgDays(D,weekList()))}</b></div><div class="stat"><div class="sub">${MN[T.m-1]} (جاری)</div><b>${pc(avgDays(D,monthList(T.y,T.m)))}</b></div><div class="stat"><div class="sub">آخرین فعالیت</div><b style="font-size:15px">${u.upd?mTime(u.upd):'—'}</b></div></div></div>
+ <div class="card"><div class="row"><button class="btn ghost" onclick="amo(-1)">›</button><b class="grow" style="text-align:center">${MN[m-1]} ${fa(y)} · میانگین ${pc(avgDays(D,monthList(y,m)))}</b><button class="btn ghost" onclick="amo(1)">‹</button></div><div class="sub" style="margin:8px 0">درصد روزانه (روزهای بیرون از برنامه کم‌رنگ است)</div><div class="dg">${cells}</div></div>
+ <div class="card"><div class="ban">عادت‌ها در این ماه</div>${hr||'<div class="sub">عادتی ثبت نشده است.</div>'}</div>
+ <div class="card"><div class="ban">پیام‌ها و یادداشت‌ها</div>${thread(th,true)}${composer(u.id)}</div>`;
+}
+
 // ============ boot
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;fresh=true;scrollTo(0,0);render()});
 const root=document.documentElement;try{const t=localStorage.getItem('pl_theme');if(t)root.dataset.theme=t}catch(e){}
 document.getElementById('theme').onclick=()=>{const dk=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;root.dataset.theme=dk?'light':'dark';try{localStorage.setItem('pl_theme',root.dataset.theme)}catch(e){}};
-document.getElementById('out').onclick=()=>{if(confirm('از حساب خارج می‌شوی؟ اطلاعاتت ذخیره می‌ماند و با همان نام دوباره وارد می‌شوی.')){try{localStorage.removeItem('planner_last')}catch(e){}load('guest');S.user=null;tab='habit';showLogin();render()}};
+document.getElementById('out').onclick=()=>{if(confirm('از حساب خارج می‌شوی؟ اطلاعاتت در فضای ابری ذخیره می‌ماند.'))sb.auth.signOut()};
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=ic(e.dataset.i,e.closest('nav')?22:18));
-showLogin();render();
+setupNav();showLogin();render();
+sb.auth.onAuthStateChange((event,session)=>{
+ if(event==='SIGNED_OUT'){cloudReady=false;cloudUser=null;isAdmin=false;profile=null;MSG=[];USERS=null;stopSync();S=DEF();SK='planner_guest';try{localStorage.removeItem('planner_last')}catch(e){}setupNav();showLogin();render()}
+ else if(session)startCloudSession(session);
+});
+sb.auth.getSession().then(({data,error})=>{
+ if(error){const m=document.getElementById('authMsg');if(m)m.textContent=error.message;return}
+ if(data.session)startCloudSession(data.session);
+ else{S.user=null;showLogin();render()}
+});
 </script>
 </body>
 </html>
